@@ -285,10 +285,10 @@ test("Language listener: window languagechange updates language dynamically", ()
 
 test("CV language routing: correctly maps to English and Chinese CVs", () => {
   // Check that English CV drive link points to Mahmoud's English CV
-  assert.ok(config.resume.en.includes("1HAKa4iuu_Cb3SEoo41dqoFmvt1e-U767"));
+  assert.ok(config.resume.en.includes("1X8r3kEIFm9x2H8XMrV52_veCApZgOwAm"));
 
   // Check that Chinese CV drive link points to Mahmoud's Chinese CV
-  assert.ok(config.resume.zh.includes("1bX1Zm-6_KMHQ_L4LXrrd-s5EpYIhYALs"));
+  assert.ok(config.resume.zh.includes("1okJ_sUkdARAIZmoVPmei7V0Taz1JWqJU"));
 
   // Check that local PDF files exist in the public directory
   const publicDir = path.resolve(__dirname, "../../public");

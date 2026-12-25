@@ -1,5 +1,6 @@
 import React from "react";
 import { getBlogPosts } from "@/lib/mdx";
+import { countWords } from "@/lib/blog-utils";
 import BlogListClient from "./blog-list-client";
 
 export const metadata = {
@@ -18,7 +19,7 @@ export default function BlogPage() {
     .map((post) => ({
       slug: post.slug,
       metadata: post.metadata,
-      wordCount: post.content.trim().split(/\s+/).length,
+      wordCount: countWords(post.content),
     }));
 
   return <BlogListClient posts={posts} />;

@@ -8,6 +8,7 @@ import ScrollProgress from "@/components/ui/scroll-progress";
 import { motion } from "motion/react";
 import { useLanguage } from "@/contexts/i18n-context";
 import type { BlogTranslation } from "@/data/translations";
+import { estimateReadTime, formatBlogDate } from "@/lib/blog-utils";
 
 interface BlogPostClientProps {
   slug: string;
@@ -27,18 +28,8 @@ interface BlogPostClientProps {
   zhContent: React.ReactNode;
 }
 
-function estimateReadTime(content: string, isChinese = false): number {
-  if (isChinese) {
-    const chars = content.replace(/\s+/g, "").length;
-    return Math.max(1, Math.ceil(chars / 350));
-  }
-  const words = content.trim().split(/\s+/).length;
-  return Math.max(1, Math.ceil(words / 200));
-}
-
 function formatDate(dateStr: string, isChinese: boolean): string {
-  const date = new Date(dateStr);
-  return date.toLocaleDateString(isChinese ? "zh-CN" : "en-US", {
+  return formatBlogDate(dateStr, isChinese, {
     weekday: "long",
     month: "long",
     day: "numeric",

@@ -7,6 +7,7 @@ import { CalendarDays, ArrowUpRight, Clock } from "lucide-react";
 import { motion } from "motion/react";
 import { useLanguage } from "@/contexts/i18n-context";
 import { BLOGS_ZH } from "@/data/translations";
+import { estimateReadTime, formatBlogDate } from "@/lib/blog-utils";
 
 type Post = {
   slug: string;
@@ -25,16 +26,14 @@ function readTime(slug: string, wordCount: number, isChinese: boolean) {
   if (isChinese) {
     const zh = BLOGS_ZH[slug];
     if (zh?.content) {
-      const chars = zh.content.replace(/\s+/g, "").length;
-      return Math.max(1, Math.ceil(chars / 350));
+      return estimateReadTime(zh.content, true);
     }
   }
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
 function formatDate(dateStr: string, isChinese: boolean) {
-  const date = new Date(dateStr);
-  return date.toLocaleDateString(isChinese ? "zh-CN" : "en-US", {
+  return formatBlogDate(dateStr, isChinese, {
     month: isChinese ? "long" : "short",
     day: "numeric",
     year: "numeric",

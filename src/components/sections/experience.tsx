@@ -1,5 +1,16 @@
-import { EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
-import { EXPERIENCE_ZH } from "@/data/translations";
+import {
+  ACHIEVEMENTS,
+  CERTIFICATES,
+  EDUCATION,
+  EXPERIENCE,
+  SKILLS,
+} from "@/data/constants";
+import {
+  ACHIEVEMENTS_ZH,
+  CERTIFICATES_ZH,
+  EDUCATION_ZH,
+  EXPERIENCE_ZH,
+} from "@/data/translations";
 import { useLanguage } from "@/contexts/i18n-context";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
@@ -7,10 +18,14 @@ import { cn } from "@/lib/utils";
 import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "motion/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Award, GraduationCap, Trophy } from "lucide-react";
 
 const ExperienceSection = () => {
   const { isChinese, t } = useLanguage();
   const expList = isChinese ? (EXPERIENCE_ZH as unknown as typeof EXPERIENCE) : EXPERIENCE;
+  const eduList = isChinese ? EDUCATION_ZH : EDUCATION;
+  const achievementList = isChinese ? ACHIEVEMENTS_ZH : ACHIEVEMENTS;
+  const certificateList = isChinese ? CERTIFICATES_ZH : CERTIFICATES;
 
   return (
     <SectionWrapper
@@ -34,6 +49,159 @@ const ExperienceSection = () => {
               <ExperienceCard experience={exp} index={index} />
             </div>
           ))}
+        </div>
+
+        {/* Education */}
+        <div className="mt-16 md:mt-24 space-y-6">
+          <div className="flex items-center gap-3">
+            <GraduationCap className="h-6 w-6 text-primary" />
+            <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+              {t("experience.educationTitle", "Education")}
+            </h3>
+          </div>
+          <div className="flex flex-col gap-6">
+            {eduList.map((edu, index) => (
+              <motion.div
+                key={edu.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.1, ease: "easeOut" }}
+                viewport={{ once: true, margin: "-50px" }}
+              >
+                <Card
+                  className={cn(
+                    "bg-card text-card-foreground border-border",
+                    "hover:border-primary/20 transition-colors duration-300",
+                    "shadow-sm hover:shadow-md"
+                  )}
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-2 md:gap-4">
+                      <div className="space-y-1">
+                        <CardTitle className="text-xl font-bold tracking-tight">
+                          {edu.institution}
+                        </CardTitle>
+                        <div className="text-base font-medium text-muted-foreground">
+                          {edu.degree} · {edu.location}
+                        </div>
+                      </div>
+                      <span className="font-mono text-xs text-muted-foreground whitespace-nowrap">
+                        {edu.period}
+                      </span>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="list-disc list-outside ml-4 space-y-2 text-base text-muted-foreground leading-relaxed">
+                      {edu.highlights.map((item, i) => (
+                        <li key={i}>
+                          <span className="font-semibold text-foreground/90">
+                            {item.label}:
+                          </span>{" "}
+                          {item.text}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Projects & Achievements */}
+        <div className="mt-16 md:mt-20 space-y-6">
+          <div className="flex items-center gap-3">
+            <Trophy className="h-6 w-6 text-primary" />
+            <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+              {t("experience.achievementsTitle", "Projects & Achievements")}
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 gap-4">
+            {achievementList.map((item, index) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
+                viewport={{ once: true, margin: "-50px" }}
+              >
+                <Card
+                  className={cn(
+                    "bg-card text-card-foreground border-border",
+                    "hover:border-primary/20 transition-colors duration-300",
+                    "shadow-sm hover:shadow-md"
+                  )}
+                >
+                  <CardHeader className="pb-2">
+                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-2 md:gap-4">
+                      <div className="space-y-1">
+                        <CardTitle className="text-lg font-bold tracking-tight">
+                          {item.title}
+                        </CardTitle>
+                        <div className="text-sm font-medium text-muted-foreground">
+                          {item.role ? `${item.role} · ${item.location}` : item.location}
+                        </div>
+                      </div>
+                      <span className="font-mono text-xs text-muted-foreground whitespace-nowrap">
+                        {item.period}
+                      </span>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-base text-muted-foreground leading-relaxed">
+                      {item.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Certificates */}
+        <div className="mt-16 md:mt-20 space-y-6">
+          <div className="flex items-center gap-3">
+            <Award className="h-6 w-6 text-primary" />
+            <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+              {t("experience.certificatesTitle", "Certificates")}
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 gap-4">
+            {certificateList.map((cert, index) => (
+              <motion.div
+                key={cert.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
+                viewport={{ once: true, margin: "-50px" }}
+              >
+                <Card
+                  className={cn(
+                    "bg-card text-card-foreground border-border",
+                    "hover:border-primary/20 transition-colors duration-300",
+                    "shadow-sm hover:shadow-md"
+                  )}
+                >
+                  <CardContent className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-5">
+                    <div>
+                      <div className="text-lg font-bold tracking-tight text-foreground">
+                        {cert.title}
+                      </div>
+                      <div className="text-sm font-medium text-muted-foreground">
+                        {cert.issuer}
+                      </div>
+                    </div>
+                    <Badge
+                      variant="secondary"
+                      className="w-fit font-mono text-xs px-2.5 py-1 bg-secondary/50 border border-border/50"
+                    >
+                      {cert.date}
+                    </Badge>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </SectionWrapper>

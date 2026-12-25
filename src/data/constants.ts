@@ -348,67 +348,125 @@ export const EXPERIENCE: Experience[] = [
   {
     id: 1,
     periods: [{ start: "Aug 2026", end: "Present" }],
-    title: "Software Development Intern",
-    company: "Coremail · Panyu, Guangzhou, China",
+    title: "Software Development & AI Analyst Intern",
+    company: "Coremail · Guangzhou, China",
     description: [
-      "Diagnose and resolve bugs across front-end and back-end web applications using structured problem-solving.",
-      "Implement and troubleshoot SSO integrations and REST API integrations between systems and services.",
-      "Contribute to user interface development, software design, usability improvements, and full-stack web development.",
-      "Support Artificial Intelligence, automation, and technical data analysis for ongoing product and engineering work.",
+      "Building an automated case analysis system (Node.js, TypeScript, Fastify, PostgreSQL, MCP, LLM APIs) with background worker jobs and a Python validation service to run evaluation cases, analyze AI outputs, and drive KB/SOP updates, replacing manual case processing to save engineering time.",
+      "Worked on the self-service system, implementing and troubleshooting Single Sign-On (SSO) and cross-service REST API integrations across enterprise mail applications.",
+      "Built front-end interfaces and reusable UI components (including an AI case evaluation dashboard) alongside back-end API features, Docker Compose deployment, and automated testing.",
+      "Diagnosed and resolved front-end and back-end bugs across web applications through log inspection and structured root-cause debugging.",
     ],
     skills: [
-      SkillNames.REACT,
       SkillNames.NODEJS,
       SkillNames.TS,
-      SkillNames.JS,
+      SkillNames.REACT,
+      SkillNames.POSTGRES,
+      SkillNames.DOCKER,
       SkillNames.GIT,
     ],
   },
   {
     id: 2,
-    periods: [{ start: "Dec 2023", end: "Dec 2024" }],
-    title: "Graphic Designer, Web Developer & Product Manager",
-    company: "UR Clothing Brand · 6 of October, Egypt",
+    periods: [{ start: "Aug 2023", end: "Aug 2026" }],
+    title: "Web Developer, Product Manager & Digital Marketer",
+    company: "Sleep High & UR Clothing Brand · 6th of October, Egypt",
     description: [
-      "Built a multi-category e-commerce website with advanced filtering to improve product browsing and discovery.",
-      "Developed the brand identity, including logo, packaging, and marketing assets, increasing brand recognition by 20% across social media platforms.",
+      "Built a multi-category e-commerce website for UR Clothing Brand with a Node.js, Express, and MongoDB backend, implementing catalog APIs and advanced filtering to improve product browsing and discovery.",
+      "Managed 10+ digital campaigns for Sleep High and analyzed performance data to optimize ROI, increasing audience engagement by 30% and brand visibility by 20% within 3 months.",
+      "Developed brand identity, packaging, and digital marketing assets across both brands, lifting social media brand recognition by 20%.",
     ],
     skills: [
-      SkillNames.REACT,
-      SkillNames.TAILWIND,
       SkillNames.NODEJS,
+      SkillNames.EXPRESS,
       SkillNames.MONGODB,
+      SkillNames.REACT,
       SkillNames.JS,
       SkillNames.GIT,
+      SkillNames.PHOTOSHOP,
+      SkillNames.ILLUSTRATOR,
     ],
+  },
+];
+
+export type Education = {
+  id: number;
+  institution: string;
+  degree: string;
+  location: string;
+  period: string;
+  highlights: { label: string; text: string }[];
+};
+
+export const EDUCATION: Education[] = [
+  {
+    id: 1,
+    institution: "Jinan University (暨南大学)",
+    degree: "B.S. Computer Science and Technology (计算机科学与技术)",
+    location: "Guangzhou, China",
+    period: "Expected Graduation, Jun 2028",
+    highlights: [
+      {
+        label: "Systems & Networking",
+        text: "Studied Computer Networks (TCP/UDP, IP, HTTP/HTTPS, network protocols), Data Structures & Algorithms, and Computer Organization.",
+      },
+      {
+        label: "Security & AI",
+        text: "Studied Cryptography & Network Security (encryption and authentication fundamentals), Machine Learning, Deep Learning, and Statistics.",
+      },
+    ],
+  },
+];
+
+export type Achievement = {
+  id: number;
+  title: string;
+  role?: string;
+  location: string;
+  period: string;
+  description: string;
+};
+
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: 1,
+    title: "中国国际大学生创新大赛 (2025)",
+    role: "Competition Participant",
+    location: "Guangzhou, China",
+    period: "May 2025",
+    description: "Awarded Silver at the school level for Phase 1.",
+  },
+  {
+    id: 2,
+    title: "新文科实践创新大赛",
+    role: "Full Stack Web Developer",
+    location: "Guangzhou, China",
+    period: "Oct 2024 - Nov 2024",
+    description:
+      "Developed a live-chat website using React.js, a Node.js backend, and Socket.IO for real-time messaging.",
   },
   {
     id: 3,
-    periods: [{ start: "Aug 2023", end: "Aug 2026" }],
-    title: "Graphic Designer & Digital Marketer",
-    company: "Sleep High Branch · 6 of October, Egypt",
-    description: [
-      "Created graphic content for 10+ digital campaigns, increasing brand visibility by 20% within 3 months.",
-      "Managed social media campaigns and analyzed performance data to optimize ROI, increasing audience engagement by 30%.",
-    ],
-    skills: [
-      SkillNames.PHOTOSHOP,
-      SkillNames.ILLUSTRATOR,
-    ],
+    title: "2025 年广东知识产权国际研习营",
+    location: "Guangzhou, China",
+    period: "Jul 2025",
+    description:
+      "Studied intellectual property practices through visits to Tencent and BYD and presented key findings.",
   },
+];
+
+export type Certificate = {
+  id: number;
+  title: string;
+  issuer: string;
+  date: string;
+};
+
+export const CERTIFICATES: Certificate[] = [
   {
-    id: 4,
-    periods: [{ start: "Nov 2022", end: "Jun 2025" }],
-    title: "Freelance Graphic Designer & Web Designer",
-    company: "Freelance · Egypt",
-    description: [
-      "Designed branding and digital marketing materials for multiple freelance clients, including logos, brochures, and social media graphics.",
-      "Delivered customized visual identity designs and responsive digital assets meeting client specifications.",
-    ],
-    skills: [
-      SkillNames.PHOTOSHOP,
-      SkillNames.ILLUSTRATOR,
-    ],
+    id: 1,
+    title: "Full Stack MERN Development",
+    issuer: "Kimit Innovation Egypt",
+    date: "21 Jul 2023",
   },
 ];
 

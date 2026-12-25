@@ -38,6 +38,9 @@ export interface Translations {
     title: string;
     subtitle: string;
     present: string;
+    educationTitle: string;
+    achievementsTitle: string;
+    certificatesTitle: string;
   };
   projects: {
     title: string;
@@ -147,6 +150,9 @@ export const translations: Record<Language, Translations> = {
       title: "Experience",
       subtitle: "My professional journey.",
       present: "Present",
+      educationTitle: "Education",
+      achievementsTitle: "Projects & Achievements",
+      certificatesTitle: "Certificates",
     },
     projects: {
       title: "Projects",
@@ -257,6 +263,9 @@ export const translations: Record<Language, Translations> = {
       title: "工作经历",
       subtitle: "我的专业实践与职业发展历程。",
       present: "至今",
+      educationTitle: "教育背景",
+      achievementsTitle: "项目与荣誉",
+      certificatesTitle: "证书",
     },
     projects: {
       title: "精选项目",
@@ -374,61 +383,98 @@ export const EXPERIENCE_ZH: LocalizedExperience[] = [
   {
     id: 1,
     periods: [{ start: "2026年8月", end: "至今" }],
-    title: "软件开发实习生",
-    company: "Coremail · 中国广州番禺",
+    title: "软件开发与 AI 分析实习生",
+    company: "Coremail（广东盈世计算机科技有限公司）· 中国广州",
     description: [
-      "通过结构化分析与严谨逻辑，排查并解决跨前后端 Web 应用的疑难缺陷。",
-      "实现并调试系统间的单点登录（SSO）与 RESTful API 接口对接整合。",
-      "参与核心用户界面开发、软件架构设计、交互体验优化及全栈工程落地。",
-      "为团队现行业务与产品线提供人工智能应用、自动化脚本及技术数据分析支持。",
+      "构建自动化工单分析系统（Node.js、TypeScript、Fastify、PostgreSQL、MCP、LLM APIs），集成后台任务队列与 Python 校验服务，运行评估用例、分析 AI 输出并推动 KB/SOP 更新，替代人工处理以节省研发时间。",
+      "参与自助服务系统开发，实现并排查企业邮件应用间的单点登录（SSO）及跨服务 REST API 接口集成。",
+      "负责前端界面与可复用 UI 组件（含 AI 用例评估仪表盘）开发，并配合后端 API 功能、Docker Compose 部署及自动化测试。",
+      "通过日志排查与结构化根因分析，定位并修复前后端 Web 应用中的缺陷。",
     ],
     skills: [
-      SkillNames.REACT,
       SkillNames.NODEJS,
       SkillNames.TS,
-      SkillNames.JS,
+      SkillNames.REACT,
+      SkillNames.POSTGRES,
+      SkillNames.DOCKER,
       SkillNames.GIT,
     ],
   },
   {
     id: 2,
-    periods: [{ start: "2023年12月", end: "2024年12月" }],
-    title: "平面设计师、Web 开发者兼产品经理",
-    company: "UR 服装品牌 · 埃及十月六日城",
+    periods: [{ start: "2023年8月", end: "2026年8月" }],
+    title: "Web 开发者、产品经理与数字营销",
+    company: "Sleep High & UR 服装品牌 · 埃及十月六日城",
     description: [
-      "独立搭建支持多分类与高级动态筛选的电商网站，极大提升商品浏览与转化效率。",
-      "统筹品牌全套视觉识别系统（VI），涵盖标志、包装及营销物料，在社交平台上带动品牌认知度提升 20%。",
+      "基于 Node.js、Express 与 MongoDB 后端为 UR 服装品牌构建多分类电商网站，实现商品目录 API 与高级筛选功能，提升商品浏览与发现体验。",
+      "主导管理 Sleep High 的 10+ 场数字化营销活动并分析投放数据以优化 ROI，3 个月内使用户互动率提升 30%、品牌曝光度提升 20%。",
+      "负责两个品牌的视觉识别、包装及数字营销物料设计，推动社交媒体品牌认知度提升 20%。",
     ],
     skills: [
-      SkillNames.REACT,
-      SkillNames.TAILWIND,
       SkillNames.NODEJS,
+      SkillNames.EXPRESS,
       SkillNames.MONGODB,
+      SkillNames.REACT,
       SkillNames.JS,
       SkillNames.GIT,
+      SkillNames.PHOTOSHOP,
+      SkillNames.ILLUSTRATOR,
     ],
+  },
+];
+
+export const EDUCATION_ZH = [
+  {
+    id: 1,
+    institution: "暨南大学 (Jinan University)",
+    degree: "计算机科学与技术 工学学士",
+    location: "中国广州",
+    period: "预计 2028 年 6 月毕业",
+    highlights: [
+      {
+        label: "系统与网络",
+        text: "主修计算机网络（TCP/UDP、IP、HTTP/HTTPS 及网络协议）、数据结构与算法、计算机组成原理。",
+      },
+      {
+        label: "安全与人工智能",
+        text: "主修密码学与网络安全（加密与认证基础）、机器学习、深度学习与统计学。",
+      },
+    ],
+  },
+];
+
+export const ACHIEVEMENTS_ZH = [
+  {
+    id: 1,
+    title: "中国国际大学生创新大赛 (2025)",
+    role: "参赛成员",
+    location: "中国广州",
+    period: "2025年5月",
+    description: "获第一阶段校级银奖。",
+  },
+  {
+    id: 2,
+    title: "新文科实践创新大赛",
+    role: "全栈 Web 开发者",
+    location: "中国广州",
+    period: "2024年10月 - 2024年11月",
+    description: "使用 React.js、Node.js 后端及 Socket.IO 开发实时在线聊天网站。",
   },
   {
     id: 3,
-    periods: [{ start: "2023年8月", end: "2026年8月" }],
-    title: "平面设计师与数字营销策划",
-    company: "Sleep High 分部 · 埃及十月六日城",
-    description: [
-      "主导策划并输出 10+ 场数字化营销活动的视觉设计，3 个月内将品牌曝光度提升 20%。",
-      "运营管理社媒投放矩阵，深入复盘广告数据以优化投资回报率（ROI），使用户互动率提升 30%。",
-    ],
-    skills: [SkillNames.PHOTOSHOP, SkillNames.ILLUSTRATOR],
+    title: "2025 年广东知识产权国际研习营",
+    location: "中国广州",
+    period: "2025年7月",
+    description: "通过参访腾讯与比亚迪学习知识产权实践并汇报核心成果。",
   },
+];
+
+export const CERTIFICATES_ZH = [
   {
-    id: 4,
-    periods: [{ start: "2022年11月", end: "2025年6月" }],
-    title: "自由职业平面设计师与网页设计师",
-    company: "自由职业 · 埃及",
-    description: [
-      "为多家商业客户提供品牌形象及数字营销设计服务，包括 Logo、宣传折页与社媒宣传物料。",
-      "按照客户定制化诉求，交付高质量的品牌视觉识别体系与多端自适应数字资产。",
-    ],
-    skills: [SkillNames.PHOTOSHOP, SkillNames.ILLUSTRATOR],
+    id: 1,
+    title: "Full Stack MERN Development",
+    issuer: "Kimit Innovation Egypt",
+    date: "2023年7月21日",
   },
 ];
 
